@@ -1,6 +1,6 @@
 import random, time, copy
 import math as maths #I refuse to use american spelling
-
+runfile = ""
 def sect_print():
     print()
     print()
@@ -180,23 +180,23 @@ def interpret(code: str):
                     case "<":
                         stack.append(str(int(float(stack[-2]) < float(stack[-1]))))
                     case "=":
-                        stack.append(str(int(float(stack[-2]) == float(stack[-1]))))
+                        stack.append(str(int(stack[-2] == stack[-1])))
                     case "_":
                         stack.append(str(str(stack[-2]) + str(stack[-1])))
 
-                    case "*":   #pop element at index
+                    case "p":   #pop element at index
                         tape[pointer] = stack.pop(int(stack[-1]))
                     case "!":
                         stack.pop(int(stack[-1]))
                     case "`":
                         if stack[-1] == "0":
-                            stack.append("1")
+                            stack[-1] = "1"
                         else:
-                            stack.append("0")
+                            stack[-1] = "0"
                     case "t":
                         time.sleep(int(stack[-1]))
                     case "r":
-                        stack[-1] = round(stack[-1])
+                        stack[-1] = str(int(round(float(stack[-1]))))
 
                     case _:
                         pass
@@ -233,6 +233,12 @@ def interpret(code: str):
             case "t":
                 time.sleep(tape[pointer])
 
+            case "`":
+                if stack[-1] == "0" or stack[-1] == "" or stack[-1] == "0.0":
+                    stack[-1] = "1"
+                else:
+                    stack[-1] = "0"
+
             case "j":
                 pointer = int(stack[-1])
             case "m":
@@ -261,6 +267,8 @@ def interpret(code: str):
             
             case "N":
                 print(stack)
+            case "n":
+                print()
 
         cp+=1
         while not 0 <= pointer <= 30000:
@@ -274,7 +282,7 @@ def interpret(code: str):
 if input("t/f: ") == "t":
     interpret(str(input("| ")))
 else:
-    with open("codeby.txt") as file:
+    with open(runfile, "r") as file:
         interpret(file.read())
 
 while True:
@@ -282,7 +290,7 @@ while True:
         if input("t/f: ") == "t":
             interpret(str(input("| ")))
         else:
-            with open("codeby.txt") as file:
+            with open(runfile,"r") as file:
                 interpret(file.read())
     else:
         quit()
