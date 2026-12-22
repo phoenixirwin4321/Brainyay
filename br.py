@@ -1,6 +1,6 @@
 import random, time, copy
 import math as maths #I refuse to use american spelling
-runfile = ""
+runfile = "C:\\Users\\phoen\\Downloads\\CODE PROJECTS\\Brainyay\\codeby.txt"
 def sect_print():
     print()
     print()
@@ -70,13 +70,13 @@ def interpret(code: str):
             case "-":
                 tape[pointer] -= 1
             case ".":
-                print(chr(tape[pointer]))
+                print(chr(tape[pointer]), end="")
             case ",":
                 tape[pointer] = ord(input(": "))
             case ";":
                 tape[pointer] = int(input(": "))
             case ":":
-                print(tape[pointer])
+                print(tape[pointer], end="")
 
             case "(":
                 if tape[pointer] == 0:
@@ -106,7 +106,7 @@ def interpret(code: str):
 
 
             case "#":
-                print(stack_out(stack))
+                print(stack_out(stack), end="")
 
             case "^":
                 stack.append(str(tape[pointer]))
@@ -266,9 +266,9 @@ def interpret(code: str):
             
             
             case "N":
-                print(stack)
+                print(stack, end="")
             case "n":
-                print()
+                print("\n")
 
         cp+=1
         while not 0 <= pointer <= 30000:
